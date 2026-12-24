@@ -1,26 +1,110 @@
 ---
-title: "MCP servers"
-sidebarTitle: "Overview"
-description: "Use Jabrod products from Claude, Grok Build (Cursor) and more."
+title: "Jabrod MCP server"
+sidebarTitle: "Jabrod MCP server"
+description: "Use Art Studio, Context and Evals from Claude Code, Codex, Grok Build, VS Code or Claude."
 ---
 
-The Model Context Protocol (MCP) lets an AI app such as Claude Code, Codex or Grok Build (Cursor) use another program's tools. Art Studio, Art Studio for Windows (JBD), Context and Evals have MCP servers today.
+import ConnectAgent from '/snippets/connect-agent.mdx';
 
-To connect in one step, see [Connect your agent](/platform/connect).
+The Jabrod MCP server lets your AI agent use your Jabrod account. It can make a picture, answer from your documents, or test your AI app without leaving your editor.
 
-| Product | Server | Available | Setup |
-| --- | --- | --- | --- |
-| Art Studio for Windows (JBD) | `jbd-mcp.exe`, a local program installed with JBD | Yes | [Connect JBD](/art/jbd/mcp) |
-| Art Studio | `https://jabrod.com/api/mcp/art` | Yes | [Connect Art Studio](/art/studio/mcp) |
-| Signals | Remote server on jabrod.com | Not yet | [Signals MCP](/signals/mcp) |
-| Evals | `https://jabrod.com/api/mcp/evals` | Yes, on Evals Pro | [Connect Evals](/evals/mcp) |
-| Context | `https://jabrod.com/api/mcp/context` | Yes | [Connect Context](/context/mcp) |
+Start with one command in a terminal:
 
-## Local and remote servers
+```bash
+claude mcp add --transport http jabrod-art https://jabrod.com/api/mcp/art
+```
 
-- A **local** server is a program on your computer. The client starts it and talks to it over stdio. JBD's server is local because your projects are local.
-- A **remote** server runs on jabrod.com and works on the data in your Jabrod account. The client connects to it over HTTPS and either [signs in with Jabrod](/platform/sign-in#mcp-clients) or sends a personal API key from [jabrod.com/app/keys](https://jabrod.com/app/keys). Art Studio, Context and Evals have remote servers.
+Then type `/mcp` in Claude Code, choose `jabrod-art` and sign in.
+
+## Servers
+
+Each product has its own address. Add only the ones you need, so your agent has fewer tools to read.
+
+| Product | Address | You need |
+| --- | --- | --- |
+| [Art Studio](/art/studio/mcp) | `https://jabrod.com/api/mcp/art` | A Jabrod account. Pictures and voice use credits. |
+| [Context](/context/mcp) | `https://jabrod.com/api/mcp/context` | A Jabrod account |
+| [Evals](/evals/mcp) | `https://jabrod.com/api/mcp/evals` | The Evals Pro plan |
+
+[Art Studio for Windows (JBD)](/art/jbd/mcp) has its own server, `jbd-mcp.exe`. It is installed with JBD and runs on your computer, because your projects are there. [Signals](/signals/mcp) has no server yet.
+
+## Connect your app
+
+<ConnectAgent />
+
+Any other app that supports remote MCP servers works too. Give it the address, and sign in or use a key.
+
+## Sign in
+
+The first time your app connects, it opens auth.jabrod.com in your browser. Sign in and allow the app. The access it gets works only for that one server.
+
+If your app can't open a sign-in page, make a key at [jabrod.com/app/keys](https://jabrod.com/app/keys) and send it with every request:
+
+```http
+Authorization: Bearer jbd_sk_…
+```
+
+Make one key for each app. You can then remove one without breaking the others. For how sign-in works in detail, see [Sign in with Jabrod](/platform/sign-in#mcp-clients).
+
+## Tools
+
+### Art Studio
+
+| Tool | What it does |
+| --- | --- |
+| `get_credits` | Shows the credits you have left this month |
+| `list_models` | Lists the models, their options and prices |
+| `generate_image` | Makes 1 to 4 pictures. Uses credits. |
+| `generate_speech` | Reads text aloud. Uses credits. |
+| `list_assets` | Lists the files in your Library |
+| `list_boards`, `get_board`, `create_board` | Finds, reads and makes boards |
+
+### Context
+
+| Tool | What it does |
+| --- | --- |
+| `ask` | Answers a question from your documents, with the sources |
+| `search` | Finds the passages that match, without writing an answer |
+| `add_document`, `list_documents` | Adds a document and shows when it is ready |
+| `delete_document` | Deletes a document from its workspace |
+| `list_workspaces`, `create_workspace` | Finds and makes workspaces |
+
+### Evals
+
+| Tool | What it does |
+| --- | --- |
+| `start_run`, `get_run` | Starts a test run and reads the result |
+| `compare_runs` | Shows what got better and what broke |
+| `list_runs` | Lists recent runs |
+| `create_dataset`, `list_datasets` | Makes and finds test sets |
+| `list_targets` | Lists the apps you can test |
+
+Each product's page has the inputs and results for every tool.
+
+## Try it
+
+- "Make a wide picture of a tea stall in the rain with Jabrod Art."
+- "What does our refund policy say about late returns? Look in Jabrod Context."
+- "Run my test set again and tell me what got worse."
+
+## Stay safe
+
+- **Check the address.** Jabrod's servers are at `https://jabrod.com/api/mcp/`, and sign-in is at `https://auth.jabrod.com`.
+- **Your agent acts as you.** It can read, add and delete what the server's tools allow in your account.
+- **Keep approval on** for tools that use credits or delete: `generate_image`, `generate_speech` and `delete_document`.
+- **Be careful with text from strangers.** A web page or document can hide instructions for your agent. Read what it wants to do before you allow it.
+- **Keep keys private.** Don't paste a key into a chat or save it in your project. If one leaks, remove it at [jabrod.com/app/keys](https://jabrod.com/app/keys). It stops working at once.
+
+## If it doesn't work
+
+| What you see | What to do |
+| --- | --- |
+| `401` | Sign in again, or check the key. |
+| `404` | Check the address. Signals has no server yet. |
+| The app never opens a sign-in page | Use a key. |
+| "This needs … credits" | Your free credits refill on the 1st. See [Plans](/platform/pricing) for more. |
+| "The Evals MCP server is part of Evals Pro" | See [Plans](/platform/pricing). |
 
 ## Tool names
 
-Clients show a tool with the server's name in front of it. If you add JBD's server as `jbd`, Claude Code shows `command_run` as `mcp__jbd__command_run`. Name each server after its product so the tools are easy to tell apart.
+Your app shows a tool with the server's name in front. In Claude Code, `generate_image` on `jabrod-art` is `mcp__jabrod-art__generate_image`.

@@ -1,0 +1,47 @@
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http jabrod-art https://jabrod.com/api/mcp/art
+    claude mcp add --transport http jabrod-context https://jabrod.com/api/mcp/context
+    claude mcp add --transport http jabrod-evals https://jabrod.com/api/mcp/evals
+    ```
+
+    Then type `/mcp` in Claude Code, choose a server and sign in.
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex mcp add jabrod-art --url https://jabrod.com/api/mcp/art
+    codex mcp add jabrod-context --url https://jabrod.com/api/mcp/context
+    codex mcp add jabrod-evals --url https://jabrod.com/api/mcp/evals
+    ```
+
+    Sign in when your browser opens.
+  </Tab>
+  <Tab title="Grok Build (Cursor)">
+    Cursor is now called Grok Build. It still reads the same file.
+
+    ```json .cursor/mcp.json
+    {
+      "mcpServers": {
+        "jabrod-art": { "url": "https://jabrod.com/api/mcp/art" },
+        "jabrod-context": { "url": "https://jabrod.com/api/mcp/context" },
+        "jabrod-evals": { "url": "https://jabrod.com/api/mcp/evals" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    ```json .vscode/mcp.json
+    {
+      "servers": {
+        "jabrod-art": { "type": "http", "url": "https://jabrod.com/api/mcp/art" },
+        "jabrod-context": { "type": "http", "url": "https://jabrod.com/api/mcp/context" },
+        "jabrod-evals": { "type": "http", "url": "https://jabrod.com/api/mcp/evals" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Claude Desktop">
+    Claude Desktop connects with an API key. Follow the steps for [Art Studio](/art/studio/mcp), [Context](/context/mcp) or [Evals](/evals/mcp).
+  </Tab>
+</Tabs>
