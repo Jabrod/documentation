@@ -1,0 +1,60 @@
+---
+title: "Skills"
+description: "Free, open-source skills for Claude Code, Codex, Grok Build, VS Code and other coding agents."
+---
+
+A skill teaches your coding agent one job. Each of these fixes one problem you meet when you build with AI.
+
+| When this happens | Skill | Ask for it like this |
+|---|---|---|
+| It said "fixed", and the bug came back | [prove-the-fix](https://github.com/Jabrod/skills/tree/main/skills/prove-the-fix) | "Prove that this fix works" |
+| One small request changed 14 files | [review-ai-changes](https://github.com/Jabrod/skills/tree/main/skills/review-ai-changes) | "What did you change that I didn't ask for?" |
+| You are about to share your app | [check-before-launch](https://github.com/Jabrod/skills/tree/main/skills/check-before-launch) | "Check my app before I launch it" |
+| You hit the usage limit by noon | [cut-token-use](https://github.com/Jabrod/skills/tree/main/skills/cut-token-use) | "Where do my tokens go?" |
+| It adds a package you never heard of | [check-packages](https://github.com/Jabrod/skills/tree/main/skills/check-packages) | "Are these packages real?" |
+| You found a skill online | [check-a-skill](https://github.com/Jabrod/skills/tree/main/skills/check-a-skill) | "Is this skill okay to install?" |
+| You must explain code AI wrote | [explain-my-code](https://github.com/Jabrod/skills/tree/main/skills/explain-my-code) | "Help me understand this before my interview" |
+| The new chat forgot everything | [save-my-place](https://github.com/Jabrod/skills/tree/main/skills/save-my-place) | "Save my place" |
+| Your chatbot is sure, and wrong | [check-ai-answers](https://github.com/Jabrod/skills/tree/main/skills/check-ai-answers) | "Test my chatbot's answers" |
+| The answer is in a file somewhere | [ask-my-docs](https://github.com/Jabrod/skills/tree/main/skills/ask-my-docs) | "Answer from our refund policy" |
+| The page still has grey boxes | [make-media](https://github.com/Jabrod/skills/tree/main/skills/make-media) | "Make a hero image for this page" |
+
+The first nine need no account. `ask-my-docs` and `make-media` use a free Jabrod account.
+
+## Add them
+
+<Tabs>
+  <Tab title="Any agent">
+    One skill. You need [Node.js](https://nodejs.org).
+
+    ```bash
+    npx skills add Jabrod/skills --skill prove-the-fix
+    ```
+
+    Leave out `--skill prove-the-fix` to choose from the list.
+  </Tab>
+  <Tab title="Claude Code">
+    All of them. Type these in Claude Code, one at a time.
+
+    ```
+    /plugin marketplace add Jabrod/skills
+    /plugin install jabrod@jabrod
+    ```
+  </Tab>
+  <Tab title="Codex">
+    All of them. Run these in a terminal.
+
+    ```bash
+    codex plugin marketplace add Jabrod/skills
+    codex plugin add jabrod@jabrod
+    ```
+  </Tab>
+</Tabs>
+
+The checks are small Python scripts. They need Python 3.9 or newer, and nothing else.
+
+## What leaves your computer
+
+The first nine skills send nothing to Jabrod. `check-packages` asks the public npm and PyPI websites about package names. Your agent reads the results, as it reads the rest of your project.
+
+`ask-my-docs` and `make-media` send the documents or descriptions you choose to your Jabrod account.

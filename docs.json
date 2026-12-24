@@ -73,6 +73,12 @@
               "platform/connect",
               "platform/mcp"
             ]
+          },
+          {
+            "group": "Skills",
+            "pages": [
+              "platform/skills"
+            ]
           }
         ]
       },
