@@ -90,13 +90,16 @@ Authorization: Bearer jbd_sk_…
 | `list_assets` | `kind?` (`image`, `video` or `audio`), `limit?` (1 to 60, default 20) | `{assets: [{asset_id, kind, url, prompt?, created_at}]}` |
 | `generate_image` | `prompt`, `model?`, `aspect?` (`1:1`, `16:9`, `9:16`, `4:3`, `3:4`), `count?` (1 to 4), `board_id?` | `{assets: [{asset_id, url, kind, name}], credits: {used, limit, left}}` |
 | `generate_speech` | `text`, `model?`, `voice?`, `board_id?` | `{asset_id, url, kind, name, credits}` |
+| `generate_video` | `prompt`, `model?`, `seconds?`, `aspect?`, `resolution?`, `audio?`, `board_id?` | `{job, credits, settings}` |
+| `get_video` | `job`, `board_id?` | `{status}`: `pending`, `done` with `asset_id`, `url`, `kind` and `name`, or `error` with the reason |
 
 ### Notes
 
 - Call `list_models` for the model ids, aspects, voices and credit prices you can pass to the generate tools.
-- With `board_id`, generated media is also added to that board.
+- With `board_id`, the file is saved to your Library and linked to that board. It isn't placed on the canvas. For a clip, pass `board_id` to `get_video`.
 - `get_board` returns each node's `kind`, and its text, prompt or media where it has them. `edges` are `{from, to}` node ids.
-- Video generation isn't available over MCP yet.
+- `generate_video` starts a clip and returns a `job`. Check it with `get_video` until it is done, usually one to three minutes. A job can be checked for two hours.
+- A clip is charged when it starts, by its model, length, resolution and sound. If it fails, `get_video` returns the reason and gives the credits back. Keep checking until it is done: the clip is saved, or refunded, only when you check within the two hours.
 
 ## Errors
 

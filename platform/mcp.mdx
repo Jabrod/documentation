@@ -22,7 +22,7 @@ Each product has its own address. Add only the ones you need, so your agent has 
 
 | Product | Address | You need |
 | --- | --- | --- |
-| [Art Studio](/art/studio/mcp) | `https://jabrod.com/api/mcp/art` | A Jabrod account. Pictures and voice use credits. |
+| [Art Studio](/art/studio/mcp) | `https://jabrod.com/api/mcp/art` | A Jabrod account. Pictures, video and voice use credits. |
 | [Context](/context/mcp) | `https://jabrod.com/api/mcp/context` | A Jabrod account |
 | [Evals](/evals/mcp) | `https://jabrod.com/api/mcp/evals` | The Evals Pro plan |
 
@@ -56,6 +56,7 @@ Make one key for each app. You can then remove one without breaking the others. 
 | `list_models` | Lists the models, their options and prices |
 | `generate_image` | Makes 1 to 4 pictures. Uses credits. |
 | `generate_speech` | Reads text aloud. Uses credits. |
+| `generate_video`, `get_video` | Starts a short clip, then shows when it is ready. Uses credits. |
 | `list_assets` | Lists the files in your Library |
 | `list_boards`, `get_board`, `create_board` | Finds, reads and makes boards |
 
@@ -91,7 +92,7 @@ Each product's page has the inputs and results for every tool.
 
 - **Check the address.** Jabrod's servers are at `https://jabrod.com/api/mcp/`, and sign-in is at `https://auth.jabrod.com`.
 - **Your agent acts as you.** It can read, add and delete what the server's tools allow in your account.
-- **Keep approval on** for tools that use credits or delete: `generate_image`, `generate_speech` and `delete_document`.
+- **Keep approval on** for tools that use credits or delete: `generate_image`, `generate_speech`, `generate_video` and `delete_document`.
 - **Be careful with text from strangers.** A web page or document can hide instructions for your agent. Read what it wants to do before you allow it.
 - **Keep keys private.** Don't paste a key into a chat or save it in your project. If one leaks, remove it at [jabrod.com/app/keys](https://jabrod.com/app/keys). It stops working at once.
 

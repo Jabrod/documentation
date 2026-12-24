@@ -17,7 +17,7 @@ Since version 1.2.0, ask for things like "cut the silences", "make a 30-second v
 - **Music sits under the edit.** Music goes on its own track, ends with the picture, fades in and out, and gets quieter whenever someone speaks.
 - Picture and sound stay in sync on every track.
 
-Video generation isn't available yet, so the Director edits footage you already have.
+It can also generate new clips, when you ask for shots you don't have. That uses credits. In **Ask** mode it shows the cost and waits for your yes. In **Auto edits** it can spend up to 120 credits on one request before it asks.
 
 ## Open it
 
@@ -26,15 +26,15 @@ The Director is a tab on the right side of Art Studio for Windows, next to the I
 Inside the prompt box you pick:
 
 - **Thinking model**: the model that plans and runs the edit.
-- **Video model**: for generating clips, which isn't available yet.
+- **Video model**: for generating new clips.
 - **Mode**: Ask, Auto edits or Plan.
 
 ## Modes
 
 | Mode | What it does |
 | --- | --- |
-| **Ask** | Every tool asks before it runs. |
-| **Auto edits** (default) | Edits run straight away. Anything that spends credits asks first. |
+| **Ask** | Every change, and everything that spends credits, asks first. Looking and research don't ask. |
+| **Auto edits** (default) | Most edits run straight away. Cuts, trims and reordering show a preview first. New clips and voiceovers run without asking until one request has used 120 credits, then it asks. |
 | **Plan** | Read-only. The Director looks and proposes, but changes nothing. Switch modes to run the plan. |
 
 
