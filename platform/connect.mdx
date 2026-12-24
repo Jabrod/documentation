@@ -1,0 +1,71 @@
+---
+title: "Connect your agent"
+description: "One command to use Jabrod from Claude Code, Codex, Grok Build, VS Code or Claude."
+---
+
+Pick your agent, copy the command and sign in with Jabrod. You need a Jabrod account. The Evals server also needs the Evals Pro plan.
+
+You can build the same command with only the products you want at [jabrod.com/free](https://jabrod.com/free).
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http jabrod-art https://jabrod.com/api/mcp/art
+    claude mcp add --transport http jabrod-context https://jabrod.com/api/mcp/context
+    claude mcp add --transport http jabrod-evals https://jabrod.com/api/mcp/evals
+    ```
+
+    Then type `/mcp` in Claude Code, choose a server and sign in.
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex mcp add jabrod-art --url https://jabrod.com/api/mcp/art
+    codex mcp add jabrod-context --url https://jabrod.com/api/mcp/context
+    codex mcp add jabrod-evals --url https://jabrod.com/api/mcp/evals
+    ```
+
+    Sign in when your browser opens.
+  </Tab>
+  <Tab title="Grok Build (Cursor)">
+    Cursor is now called Grok Build. It still reads the same file.
+
+    ```json .cursor/mcp.json
+    {
+      "mcpServers": {
+        "jabrod-art": { "url": "https://jabrod.com/api/mcp/art" },
+        "jabrod-context": { "url": "https://jabrod.com/api/mcp/context" },
+        "jabrod-evals": { "url": "https://jabrod.com/api/mcp/evals" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    ```json .vscode/mcp.json
+    {
+      "servers": {
+        "jabrod-art": { "type": "http", "url": "https://jabrod.com/api/mcp/art" },
+        "jabrod-context": { "type": "http", "url": "https://jabrod.com/api/mcp/context" },
+        "jabrod-evals": { "type": "http", "url": "https://jabrod.com/api/mcp/evals" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Claude Desktop">
+    Claude Desktop connects with an API key. Follow the steps for [Art Studio](/art/studio/mcp), [Context](/context/mcp) or [Evals](/evals/mcp).
+  </Tab>
+</Tabs>
+
+## Try it
+
+- "Make a wide picture of a tea stall in the rain with Jabrod Art."
+- "What does our refund policy say about late returns? Look in Jabrod Context."
+- "Run my test set again and tell me what got worse."
+
+## Ready to use files
+
+| File | What it does | Needs |
+| --- | --- | --- |
+| [evals.yml](https://jabrod.com/free/files/evals.yml) | A GitHub Actions workflow that fails when an answer that used to pass now fails. [How it works](/evals/ci) | Evals Pro |
+| [test-questions.csv](https://jabrod.com/free/files/test-questions.csv) | 20 test questions for a support bot, with parts in brackets to swap for your own facts. [The fields](/evals/test-sets) | Nothing |
+
+More free code and prompts are at [jabrod.com/free](https://jabrod.com/free). The number beside each one there is how many times people have used it.

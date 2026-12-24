@@ -1,7 +1,7 @@
 ---
 title: "Connect Context over MCP"
 sidebarTitle: "Connect over MCP"
-description: "Use Context from Claude, Cursor and other MCP clients."
+description: "Use Context from Claude, Grok Build (Cursor) and other MCP clients."
 ---
 
 Context's MCP server is a remote server at:
@@ -48,7 +48,7 @@ Make one key per app, so you can revoke one without breaking the others. A revok
     claude mcp add --transport http jabrod-context https://jabrod.com/api/mcp/context --header "Authorization: Bearer jbd_sk_…"
     ```
   </Tab>
-  <Tab title="Cursor">
+  <Tab title="Grok Build (Cursor)">
     ```json .cursor/mcp.json
     {
       "mcpServers": {

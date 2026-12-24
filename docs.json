@@ -70,6 +70,7 @@
           {
             "group": "MCP",
             "pages": [
+              "platform/connect",
               "platform/mcp"
             ]
           }
