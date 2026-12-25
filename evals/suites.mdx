@@ -16,7 +16,7 @@ A run scores each case with the suites you picked. Each suite gives the case a p
 
 ## The judge
 
-Judged suites use one model call per case, which covers every judged suite at once. The judge is told to be strict and fair and to return its verdict as JSON. It sees the question, the answer, the passages, the expected answer and your policy, and nothing else.
+Judged suites use one model call per case, which covers every judged suite at once. The judge is told to be strict and fair and to return its verdict as JSON. It sees the question, the answer, the passages, the expected answer and your policy, and nothing else. An open-weight model judges first. If it is slow or busy, a model from Anthropic or OpenAI judges instead, and the report names the models that did.
 
 ## Tool call arguments
 
