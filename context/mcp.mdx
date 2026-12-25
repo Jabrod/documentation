@@ -10,7 +10,7 @@ Context's MCP server is a remote server at:
 https://jabrod.com/api/mcp/context
 ```
 
-It speaks Streamable HTTP and answers each request with JSON. Tools act on the workspaces of the account you signed in with, or that owns the API key.
+It speaks Streamable HTTP and answers each request with JSON. Tools act on the workspaces of the account you signed in with, or that owns the API key. Context starts at the [Plus plan](/platform/pricing).
 
 ## Authentication
 
@@ -95,7 +95,7 @@ Make one key per app, so you can revoke one without breaking the others. A revok
 ### Notes
 
 - **Adding sources is asynchronous.** `add_document` returns at once with `status: "queued"`. Call `list_documents` until the source is `ready` or `failed`.
-- **`search` writes no answer.** It returns the passages [retrieval](/context/cited-answers#retrieval) finds, so your own model can use them.
+- **`search` writes no answer.** It returns the passages [retrieval](/context/cited-answers#retrieval) finds, so your own model can use them. Each search counts as one of your plan's questions.
 - **`ask` can refuse.** When the sources don't cover the question, `refused` is `true` and the answer says so. See [Refusals](/context/cited-answers#refusals).
 - Questions asked over MCP are saved with the workspace, but are not offered as [Evals](/evals/test-sets) test cases.
 

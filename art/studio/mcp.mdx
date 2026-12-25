@@ -82,7 +82,7 @@ Authorization: Bearer jbd_sk_…
 
 | Tool | Input | Returns |
 | --- | --- | --- |
-| `get_credits` | none | `{used, limit, left, pro}` |
+| `get_credits` | none | `{used, limit, left, plan, video}` |
 | `list_models` | none | `{image, video, voice}`: each model's id, label, options and credit price |
 | `list_boards` | none | `{boards: [{id, title, updated_at}]}` |
 | `get_board` | `board_id` | `{id, title, updated_at, nodes, edges, assets}` |
@@ -99,6 +99,7 @@ Authorization: Bearer jbd_sk_…
 - With `board_id`, the file is saved to your Library and linked to that board. It isn't placed on the canvas. For a clip, pass `board_id` to `get_video`.
 - `get_board` returns each node's `kind`, and its text, prompt or media where it has them. `edges` are `{from, to}` node ids.
 - `generate_video` starts a clip and returns a `job`. Check it with `get_video` until it is done, usually one to three minutes. A job can be checked for two hours.
+- AI video starts at the [Plus plan](/platform/pricing).
 - A clip is charged when it starts, by its model, length, resolution and sound. If it fails, `get_video` returns the reason and gives the credits back. Keep checking until it is done: the clip is saved, or refunded, only when you check within the two hours.
 
 ## Errors
